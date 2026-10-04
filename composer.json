@@ -1,0 +1,70 @@
+{
+    "name": "moe/laravel-idempotency",
+    "description": "Idempotency middleware and storage for Laravel: make POST/PUT/PATCH endpoints safe to retry. Prevents duplicate records when clients resend requests after network timeouts.",
+    "keywords": [
+        "laravel",
+        "idempotency",
+        "idempotent",
+        "retry",
+        "duplicate",
+        "middleware",
+        "api",
+        "offline-first",
+        "moe"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MindOfEmanizer",
+            "homepage": "https://github.com/mindofemanizer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mindofemanizer/MOE-Laravel-Idempotency/issues",
+        "source": "https://github.com/mindofemanizer/MOE-Laravel-Idempotency"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Moe\\Idempotency\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Moe\\Idempotency\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Moe\\Idempotency\\IdempotencyServiceProvider"
+            ],
+            "aliases": {
+                "Idempotency": "Moe\\Idempotency\\Facades\\Idempotency"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test-coverage": "pest --coverage"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
