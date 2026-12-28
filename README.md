@@ -7,7 +7,7 @@ Klien mengirim header `Idempotency-Key`; permintaan berulang dengan kunci yang
 sama akan menerima **respons tersimpan** tanpa diproses ulang. Cocok untuk
 aplikasi mobile yang sering mengirim ulang permintaan saat koneksi terputus.
 
-- PHP ^8.2 · Laravel 11 / 12 / 13
+- PHP ^8.3 · Laravel 11 / 12 / 13
 - Tanpa dependensi eksternal selain `illuminate/*`
 - Penjaga balapan berbasis UNIQUE index (aman untuk permintaan paralel)
 - Cakupan kunci (scope) per `user` / `tenant` / `ip` / `global`
